@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf9f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1b19" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Claude</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/icon-180.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<aside id="side">
+  <button id="new" class="wide">＋ 新对话</button>
+  <nav id="chats"></nav>
+  <div class="side-foot">
+    <button id="iconBtn" class="wide" title="上传图片作为主屏幕图标"><img id="iconImg" src="/icons/icon-192.png" alt="">更换 App 图标</button>
+    <form method="post" action="/logout"><button class="wide">退出登录</button></form>
+  </div>
+</aside>
+<div id="scrim"></div>
+<section id="main">
+  <header>
+    <button id="menu" aria-label="对话列表">☰</button>
+    <h1 id="title">新对话</h1>
+    <select id="model" aria-label="模型"></select>
+  </header>
+  <main id="log"><div id="list"></div></main>
+  <footer>
+    <form id="form">
+      <textarea id="input" rows="1" placeholder="输入消息"></textarea>
+      <button id="send">发送</button>
+      <button id="stop" type="button" hidden>停止</button>
+    </form>
+  </footer>
+</section>
+<input id="file" type="file" accept="image/*" hidden>
+<script src="/vendor/marked.umd.js"></script>
+<script src="/vendor/purify.min.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
